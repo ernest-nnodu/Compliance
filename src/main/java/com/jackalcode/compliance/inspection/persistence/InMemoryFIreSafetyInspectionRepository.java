@@ -1,0 +1,25 @@
+package com.jackalcode.compliance.inspection.persistence;
+
+import com.jackalcode.compliance.inspection.domain.FireSafetyInspection;
+
+import java.util.Map;
+import java.util.Optional;
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
+
+public class InMemoryFIreSafetyInspectionRepository implements InspectionRepository {
+
+    private final Map<UUID, FireSafetyInspection> storage = new ConcurrentHashMap<>();
+
+    @Override
+    public FireSafetyInspection save(FireSafetyInspection inspection) {
+
+        storage.put(inspection.getId(), inspection);
+        return inspection;
+    }
+
+    @Override
+    public Optional<FireSafetyInspection> findById(UUID id) {
+        return Optional.ofNullable(storage.get(id));
+    }
+}
