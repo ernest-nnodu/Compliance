@@ -1,12 +1,14 @@
 package com.jackalcode.compliance.inspection.persistence;
 
 import com.jackalcode.compliance.inspection.domain.FireSafetyInspection;
+import org.springframework.stereotype.Repository;
 
 import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
+@Repository
 public class InMemoryFIreSafetyInspectionRepository implements InspectionRepository {
 
     private final Map<UUID, FireSafetyInspection> storage = new ConcurrentHashMap<>();
