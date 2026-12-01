@@ -1,6 +1,7 @@
 package com.jackalcode.compliance.inspection.application;
 
 import com.jackalcode.compliance.inspection.domain.FireSafetyInspection;
+import com.jackalcode.compliance.inspection.exception.InspectionNotFoundException;
 import com.jackalcode.compliance.inspection.persistence.InspectionRepository;
 import org.springframework.stereotype.Service;
 
@@ -25,5 +26,11 @@ public class FireSafetyInspectionService {
 
     public List<FireSafetyInspection> getInspections(UUID homeId) {
         return inspectionRepository.getInspections(homeId);
+    }
+
+    public FireSafetyInspection getInspectionById(UUID inspectionId, UUID homeId) {
+
+        return inspectionRepository.findByIdAndHomeId(inspectionId, homeId)
+                .orElseThrow(() -> new InspectionNotFoundException(inspectionId));
     }
 }

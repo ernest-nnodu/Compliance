@@ -12,5 +12,7 @@ public interface InspectionRepository {
 
     Optional<FireSafetyInspection> findById(UUID id);
 
+    Optional<FireSafetyInspection> findByIdAndHomeId(UUID inspectionId, UUID homeId);
+
     List<FireSafetyInspection> getInspections(UUID homeId);
 }

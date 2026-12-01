@@ -27,6 +27,12 @@ public class InMemoryFIreSafetyInspectionRepository implements InspectionReposit
     }
 
     @Override
+    public Optional<FireSafetyInspection> findByIdAndHomeId(UUID inspectionId, UUID homeId) {
+        return Optional.ofNullable(storage.get(inspectionId))
+                .filter(inspection -> inspection.getHomeId().equals(homeId));
+    }
+
+    @Override
     public List<FireSafetyInspection> getInspections(UUID homeId) {
         return storage.values().stream()
                 .filter(inspection -> inspection.getHomeId().equals(homeId))

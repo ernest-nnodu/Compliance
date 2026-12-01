@@ -31,4 +31,12 @@ public class FireSafetyInspectionController {
         List<FireSafetyInspection> inspections = inspectionService.getInspections(homeId);
         return ResponseEntity.ok(inspections);
     }
+
+    @GetMapping("/{inspectionId}")
+    public ResponseEntity<FireSafetyInspection> getInspectionById(
+            @PathVariable UUID inspectionId, @PathVariable UUID homeId) {
+
+        FireSafetyInspection inspection = inspectionService.getInspectionById(inspectionId, homeId);
+        return ResponseEntity.ok(inspection);
+    }
 }
