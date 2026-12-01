@@ -28,8 +28,18 @@ public class FireSafetyInspectionService {
         return inspectionRepository.getInspections(homeId);
     }
 
-    public FireSafetyInspection getInspectionById(UUID inspectionId, UUID homeId) {
+    public FireSafetyInspection getInspection(UUID inspectionId, UUID homeId) {
 
+        return retrieveInspection(inspectionId, homeId);
+    }
+
+    public void recordResult(RecordResultProp resultProp) {
+        FireSafetyInspection inspection = retrieveInspection(resultProp.inspectionId(), resultProp.homeId());
+        inspection.recordResult(resultProp.checkItemId(), resultProp.result(), resultProp.observation());
+        inspectionRepository.save(inspection);
+    }
+
+    private FireSafetyInspection retrieveInspection(UUID inspectionId, UUID homeId) {
         return inspectionRepository.findByIdAndHomeId(inspectionId, homeId)
                 .orElseThrow(() -> new InspectionNotFoundException(inspectionId));
     }

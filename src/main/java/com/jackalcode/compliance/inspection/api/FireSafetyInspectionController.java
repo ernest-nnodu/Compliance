@@ -1,6 +1,8 @@
 package com.jackalcode.compliance.inspection.api;
 
+import com.jackalcode.compliance.inspection.api.dto.RecordResultRequest;
 import com.jackalcode.compliance.inspection.application.FireSafetyInspectionService;
+import com.jackalcode.compliance.inspection.application.RecordResultProp;
 import com.jackalcode.compliance.inspection.domain.FireSafetyInspection;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -36,7 +38,25 @@ public class FireSafetyInspectionController {
     public ResponseEntity<FireSafetyInspection> getInspectionById(
             @PathVariable UUID inspectionId, @PathVariable UUID homeId) {
 
-        FireSafetyInspection inspection = inspectionService.getInspectionById(inspectionId, homeId);
+        FireSafetyInspection inspection = inspectionService.getInspection(inspectionId, homeId);
         return ResponseEntity.ok(inspection);
+    }
+
+    @PutMapping("/{inspectionId}/check-items/{checkItemId}/results")
+    public ResponseEntity<Void> recordResult(
+            @PathVariable UUID homeId,
+            @PathVariable UUID inspectionId,
+            @PathVariable UUID checkItemId,
+            @RequestBody RecordResultRequest recordResultRequest) {
+
+        var recordResultProp = new RecordResultProp(
+                homeId,
+                inspectionId,
+                checkItemId,
+                recordResultRequest.result(),
+                recordResultRequest.observation()
+        );
+        inspectionService.recordResult(recordResultProp);
+        return ResponseEntity.ok().build();
     }
 }
