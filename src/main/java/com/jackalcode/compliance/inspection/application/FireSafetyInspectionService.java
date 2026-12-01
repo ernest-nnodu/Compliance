@@ -4,6 +4,7 @@ import com.jackalcode.compliance.inspection.domain.FireSafetyInspection;
 import com.jackalcode.compliance.inspection.persistence.InspectionRepository;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
 import java.util.UUID;
 
 @Service
@@ -20,5 +21,9 @@ public class FireSafetyInspectionService {
         FireSafetyInspection inspection = FireSafetyInspection.start(homeId);
 
         return inspectionRepository.save(inspection);
+    }
+
+    public List<FireSafetyInspection> getInspections(UUID homeId) {
+        return inspectionRepository.getInspections(homeId);
     }
 }

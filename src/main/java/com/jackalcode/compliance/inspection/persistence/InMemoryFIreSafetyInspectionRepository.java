@@ -3,6 +3,7 @@ package com.jackalcode.compliance.inspection.persistence;
 import com.jackalcode.compliance.inspection.domain.FireSafetyInspection;
 import org.springframework.stereotype.Repository;
 
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
@@ -23,5 +24,12 @@ public class InMemoryFIreSafetyInspectionRepository implements InspectionReposit
     @Override
     public Optional<FireSafetyInspection> findById(UUID id) {
         return Optional.ofNullable(storage.get(id));
+    }
+
+    @Override
+    public List<FireSafetyInspection> getInspections(UUID homeId) {
+        return storage.values().stream()
+                .filter(inspection -> inspection.getHomeId().equals(homeId))
+                .toList();
     }
 }
