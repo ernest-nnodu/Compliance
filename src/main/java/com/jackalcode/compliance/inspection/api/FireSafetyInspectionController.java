@@ -59,4 +59,12 @@ public class FireSafetyInspectionController {
         inspectionService.recordResult(recordResultProp);
         return ResponseEntity.ok().build();
     }
+
+    @PostMapping("{inspectionId}/complete")
+    public ResponseEntity<FireSafetyInspection> completeInspection(
+            @PathVariable UUID homeId,
+            @PathVariable UUID inspectionId) {
+        FireSafetyInspection inspection = inspectionService.completeInspection(inspectionId, homeId);
+        return ResponseEntity.ok(inspection);
+    }
 }

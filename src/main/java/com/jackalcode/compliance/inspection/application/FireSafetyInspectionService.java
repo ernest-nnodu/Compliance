@@ -39,6 +39,13 @@ public class FireSafetyInspectionService {
         inspectionRepository.save(inspection);
     }
 
+    public FireSafetyInspection completeInspection(UUID inspectionId, UUID homeId) {
+        FireSafetyInspection inspection = retrieveInspection(inspectionId, homeId);
+        inspection.complete();
+        inspectionRepository.save(inspection);
+        return inspection;
+    }
+
     private FireSafetyInspection retrieveInspection(UUID inspectionId, UUID homeId) {
         return inspectionRepository.findByIdAndHomeId(inspectionId, homeId)
                 .orElseThrow(() -> new InspectionNotFoundException(inspectionId));
