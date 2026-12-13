@@ -1,0 +1,9 @@
+server:
+    port: 8080
+spring:
+    application:
+        name: compliance
+    datasource:
+        password: compliance_password
+        url: jdbc:postgresql://localhost:5433/compliance
+        username: compliance_user

@@ -1,16 +1,37 @@
 package com.jackalcode.compliance.inspection.domain;
 
 import com.jackalcode.compliance.inspection.exception.InvalidInspectionStateException;
+import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
 
 import java.util.Objects;
 import java.util.UUID;
 
+@Getter
+@NoArgsConstructor
+@Table(name = "fire_safety_inspection_items")
+@Entity
 public class InspectionItem {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "check_type")
     private FireSafetyCheckType checkType;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "result")
     private CheckResult result;
+
+    @Column(name = "observation")
     private String observation;
+
+    @ManyToOne
+    @JoinColumn(name = "fire_safety_inspection_id")
+    private FireSafetyInspection inspection;
 
     private InspectionItem(FireSafetyCheckType checkType) {
         this.id = UUID.randomUUID();
@@ -35,21 +56,5 @@ public class InspectionItem {
 
     public boolean hasResult() {
         return result != null;
-    }
-
-    public String getObservation() {
-        return observation;
-    }
-
-    public CheckResult getResult() {
-        return result;
-    }
-
-    public FireSafetyCheckType getCheckType() {
-        return checkType;
-    }
-
-    public UUID getId() {
-        return id;
     }
 }

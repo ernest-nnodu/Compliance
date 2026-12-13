@@ -3,6 +3,9 @@ package com.jackalcode.compliance.inspection.domain;
 import com.jackalcode.compliance.inspection.exception.IncompleteInspectionException;
 import com.jackalcode.compliance.inspection.exception.InspectionItemNotFoundException;
 import com.jackalcode.compliance.inspection.exception.InvalidInspectionStateException;
+import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
 
 import java.time.Instant;
 import java.util.Arrays;
@@ -10,13 +13,30 @@ import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
 
+@Getter
+@NoArgsConstructor
+@Table(name = "fire_safety_inspections")
+@Entity
 public class FireSafetyInspection {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
+
+    @Column(name = "residential_home_id")
     private UUID homeId;
+
+    @Column(name = "status")
+    @Enumerated(EnumType.STRING)
     private InspectionStatus status;
+
+    @Column(name = "started_at")
     private Instant startedAt;
+
+    @Column(name = "completed_at")
     private Instant completedAt;
+
+    @OneToMany
     private List<InspectionItem> checkItems;
 
     private FireSafetyInspection(UUID homeId) {
@@ -55,26 +75,6 @@ public class FireSafetyInspection {
 
         this.status = InspectionStatus.COMPLETED;
         this.completedAt = Instant.now();
-    }
-
-    public UUID getId() {
-        return id;
-    }
-
-    public InspectionStatus getStatus() {
-        return status;
-    }
-
-    public UUID getHomeId() {
-        return homeId;
-    }
-
-    public Instant getStartedAt() {
-        return startedAt;
-    }
-
-    public Instant getCompletedAt() {
-        return completedAt;
     }
 
     public List<InspectionItem> getCheckItems() {
