@@ -14,7 +14,7 @@ As a staff member, I want to start a fire safety inspection so that I can record
 - Staff can initiate an inspection for an existing residential home.
 - The inspection has a unique identifier.
 - The inspection is associated with the residential home.
-- The inspection identifies the staff member who initiated it.
+- The inspection does not include the initiating staff member, this will be introduced when authentication is implemented, use UUID for now.
 - The inspection has the status `IN_PROGRESS`.
 - The inspection contains the predefined checklist items.
 - The system records the start timestamp.
@@ -32,7 +32,10 @@ As a staff member, I want to start a fire safety inspection so that I can record
 
 ## Design Decisions
 
-To be completed by the developer before implementation.
+- Staff identity will be determined by authentication.
+- Do not validate staff existence yet.
+- API response should return a smaller response dto.
+- HTTP status should be `201 Created` for successful start.
 
 ## Out of Scope
 
