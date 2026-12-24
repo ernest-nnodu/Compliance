@@ -8,7 +8,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 
 import java.time.Instant;
-import java.util.Arrays;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
@@ -26,6 +26,9 @@ public class FireSafetyInspection {
     @Column(name = "residential_home_id")
     private UUID homeId;
 
+    @Column(name = "initiated_by_staff_id")
+    private UUID initiatedByStaffId;
+
     @Column(name = "status")
     @Enumerated(EnumType.STRING)
     private InspectionStatus status;
@@ -36,23 +39,23 @@ public class FireSafetyInspection {
     @Column(name = "completed_at")
     private Instant completedAt;
 
-    @OneToMany
-    private List<InspectionItem> checkItems;
+    @OneToMany(mappedBy = "inspection", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<InspectionItem> checkItems = new ArrayList<>();
 
-    private FireSafetyInspection(UUID homeId) {
-        this.id = UUID.randomUUID();
+    private FireSafetyInspection(UUID homeId, UUID initiatedByStaffId) {
+
         this.homeId = Objects.requireNonNull(homeId, "homeId cannot be null");
+        this.initiatedByStaffId = Objects.requireNonNull(initiatedByStaffId, "initiatedByStaffId cannot be null");
         this.status = InspectionStatus.IN_PROGRESS;
         this.startedAt = Instant.now();
 
-        //Initialise inspection items
-        this.checkItems = Arrays.stream(FireSafetyCheckType.values())
-                .map(InspectionItem::of)
-                .toList();
+        for (FireSafetyCheckType checkType : FireSafetyCheckType.values()) {
+            addCheckItem(InspectionItem.of(checkType));
+        }
     }
 
-    public static FireSafetyInspection start(UUID homeId) {
-        return new FireSafetyInspection(homeId);
+    public static FireSafetyInspection start(UUID homeId, UUID initiatedByStaffId) {
+        return new FireSafetyInspection(homeId, initiatedByStaffId);
     }
 
     public void recordResult(UUID inspectionItemId, CheckResult result, String observation) {
@@ -99,5 +102,10 @@ public class FireSafetyInspection {
 
         return checkItems.stream()
                 .allMatch(InspectionItem::hasResult);
+    }
+
+    private void addCheckItem(InspectionItem inspectionItem) {
+        inspectionItem.assignTo(this);
+        checkItems.add(inspectionItem);
     }
 }
