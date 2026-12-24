@@ -1,5 +1,6 @@
 package com.jackalcode.compliance.inspection.domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.jackalcode.compliance.inspection.exception.InvalidInspectionStateException;
 import jakarta.persistence.*;
 import lombok.Getter;
@@ -29,6 +30,7 @@ public class InspectionItem {
     @Column(name = "observation")
     private String observation;
 
+    @JsonIgnore
     @ManyToOne
     @JoinColumn(name = "fire_safety_inspection_id")
     private FireSafetyInspection inspection;
@@ -56,5 +58,9 @@ public class InspectionItem {
 
     public boolean hasResult() {
         return result != null;
+    }
+
+    void assignTo(FireSafetyInspection inspection) {
+        this.inspection = Objects.requireNonNull(inspection, "inspection cannot be null");
     }
 }
