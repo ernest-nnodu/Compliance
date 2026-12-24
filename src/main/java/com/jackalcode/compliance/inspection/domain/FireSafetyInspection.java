@@ -8,10 +8,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 
 import java.time.Instant;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Objects;
-import java.util.UUID;
+import java.util.*;
 
 @Getter
 @NoArgsConstructor
@@ -49,9 +46,10 @@ public class FireSafetyInspection {
         this.status = InspectionStatus.IN_PROGRESS;
         this.startedAt = Instant.now();
 
-        for (FireSafetyCheckType checkType : FireSafetyCheckType.values()) {
-            addCheckItem(InspectionItem.of(checkType));
-        }
+        //Initialize the inspection with predefined checklist items
+        Arrays.stream(FireSafetyCheckType.values())
+                .map(InspectionItem::of)
+                .forEach(this::addCheckItem);
     }
 
     public static FireSafetyInspection start(UUID homeId, UUID initiatedByStaffId) {
