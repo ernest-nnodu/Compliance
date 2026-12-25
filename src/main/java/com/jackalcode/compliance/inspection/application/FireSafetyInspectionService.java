@@ -1,9 +1,13 @@
 package com.jackalcode.compliance.inspection.application;
 
+import com.jackalcode.compliance.home.exception.ResidentialHomeNotFoundException;
+import com.jackalcode.compliance.home.persistence.ResidentialHomeRepository;
+import com.jackalcode.compliance.inspection.api.dto.FireSafetyInspectionResponse;
 import com.jackalcode.compliance.inspection.domain.FireSafetyInspection;
 import com.jackalcode.compliance.inspection.exception.InspectionNotFoundException;
 import com.jackalcode.compliance.inspection.persistence.FireSafetyInspectionRepository;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.UUID;
@@ -12,16 +16,25 @@ import java.util.UUID;
 public class FireSafetyInspectionService {
 
     private final FireSafetyInspectionRepository inspectionRepository;
+    private final ResidentialHomeRepository residentialHomeRepository;
 
-    public FireSafetyInspectionService(FireSafetyInspectionRepository inspectionRepository) {
+    public FireSafetyInspectionService(
+            FireSafetyInspectionRepository inspectionRepository,
+            ResidentialHomeRepository residentialHomeRepository) {
         this.inspectionRepository = inspectionRepository;
+        this.residentialHomeRepository = residentialHomeRepository;
     }
 
-    public FireSafetyInspection startInspection(UUID homeId) {
+    @Transactional
+    public FireSafetyInspectionResponse startInspection(UUID homeId, UUID initiatedByStaffId) {
 
-        FireSafetyInspection inspection = FireSafetyInspection.start(homeId);
+        if (!residentialHomeRepository.existsById(homeId)) {
+            throw new ResidentialHomeNotFoundException(homeId);
+        }
 
-        return inspectionRepository.save(inspection);
+        FireSafetyInspection inspection = FireSafetyInspection.start(homeId, initiatedByStaffId);
+
+        return FireSafetyInspectionResponse.from(inspectionRepository.save(inspection));
     }
 
     public List<FireSafetyInspection> getInspections(UUID homeId) {
