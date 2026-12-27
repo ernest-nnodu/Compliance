@@ -36,7 +36,6 @@ public class InspectionItem {
     private FireSafetyInspection inspection;
 
     private InspectionItem(FireSafetyCheckType checkType) {
-        this.id = UUID.randomUUID();
         this.checkType = Objects.requireNonNull(checkType, "checkType cannot be null");
     }
 

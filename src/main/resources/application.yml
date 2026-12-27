@@ -1,9 +1,23 @@
-server:
-    port: 8080
 spring:
     application:
         name: compliance
+    profiles:
+        active: default
     datasource:
-        password: compliance_password
         url: jdbc:postgresql://localhost:5433/compliance
         username: compliance_user
+        password: compliance_password
+    jpa:
+        hibernate:
+            ddl-auto: validate
+        database:
+        show-sql: true
+        open-in-view: false
+server:
+    port: 8080
+    servlet:
+        context-path: /
+logging:
+    level:
+        root: info
+        org.springframework: info
