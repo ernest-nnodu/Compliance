@@ -1,12 +1,15 @@
 package com.jackalcode.compliance.inspection.api;
 
+import com.jackalcode.compliance.inspection.api.dto.FireSafetyInspectionResponse;
 import com.jackalcode.compliance.inspection.api.dto.RecordResultRequest;
 import com.jackalcode.compliance.inspection.application.FireSafetyInspectionService;
 import com.jackalcode.compliance.inspection.application.RecordResultProp;
 import com.jackalcode.compliance.inspection.domain.FireSafetyInspection;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.security.Principal;
 import java.util.List;
 import java.util.UUID;
 
@@ -15,16 +18,21 @@ import java.util.UUID;
 public class FireSafetyInspectionController {
 
     private final FireSafetyInspectionService inspectionService;
+    private static final UUID TEMPORARY_STAFF_ID =
+            UUID.fromString("00000000-0000-0000-0000-000000000001");
 
     public FireSafetyInspectionController(FireSafetyInspectionService inspectionService) {
         this.inspectionService = inspectionService;
     }
 
     @PostMapping
-    public ResponseEntity<FireSafetyInspection> startInspection(@PathVariable UUID homeId) {
+    public ResponseEntity<FireSafetyInspectionResponse> startInspection(
+            @PathVariable UUID homeId) {
 
-        FireSafetyInspection inspection = inspectionService.startInspection(homeId);
-        return ResponseEntity.ok(inspection);
+        var inspectionResponse = inspectionService.startInspection(
+                homeId, TEMPORARY_STAFF_ID);
+
+        return ResponseEntity.status(HttpStatus.CREATED).body(inspectionResponse);
     }
 
     @GetMapping
