@@ -15,11 +15,13 @@ public class FireSafetyInspectionTests {
 
     private FireSafetyInspection inspection;
     private UUID homeId;
+    private UUID initiatedByStaffId;
 
     @BeforeEach
     void setUp() {
         homeId = UUID.randomUUID();
-        inspection = FireSafetyInspection.start(homeId);
+        initiatedByStaffId = UUID.randomUUID();
+        inspection = FireSafetyInspection.start(homeId, initiatedByStaffId);
     }
 
     @Test
@@ -29,6 +31,7 @@ public class FireSafetyInspectionTests {
         assertAll(
                 () -> assertNotNull(inspection.getId(), "Inspection ID should not be null"),
                 () -> assertEquals(homeId, inspection.getHomeId(), "Home ID should match the provided value"),
+                () -> assertEquals(initiatedByStaffId, inspection.getInitiatedByStaffId(), "Initiating staff ID should match the provided value"),
                 () -> assertEquals(InspectionStatus.IN_PROGRESS, inspection.getStatus(), "Inspection status should be IN_PROGRESS"),
                 () -> assertNotNull(inspection.getStartedAt(), "StartedAt timestamp should not be null"),
                 () -> assertNull(inspection.getCompletedAt(), "CompletedAt timestamp should be null for in-progress inspections")
@@ -51,7 +54,14 @@ public class FireSafetyInspectionTests {
     @DisplayName("Starting a FireSafetyInspection with a null homeId should throw a NullPointerException")
     void start_whenHomeIdIsNull_shouldThrowNullPointerException() {
 
-        assertThrows(NullPointerException.class, () -> FireSafetyInspection.start(null));
+        assertThrows(NullPointerException.class, () -> FireSafetyInspection.start(null, initiatedByStaffId));
+    }
+
+    @Test
+    @DisplayName("Starting a FireSafetyInspection with a null initiatedByStaffId should throw a NullPointerException")
+    void start_whenInitiatedByStaffIdIsNull_shouldThrowNullPointerException() {
+
+        assertThrows(NullPointerException.class, () -> FireSafetyInspection.start(homeId, null));
     }
 
     @Test
