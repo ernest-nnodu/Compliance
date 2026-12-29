@@ -13,6 +13,10 @@ spring:
         database:
         show-sql: true
         open-in-view: false
+        properties:
+            hibernate:
+                format_sql: true
+
 server:
     port: 8080
     servlet:
@@ -21,3 +25,5 @@ logging:
     level:
         root: info
         org.springframework: info
+        org.hibernate.SQL: debug
+        org.hibernate.orm.jdbc.bind: TRACE

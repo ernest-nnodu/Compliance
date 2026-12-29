@@ -8,7 +8,8 @@ import java.util.Optional;
 import java.util.UUID;
 
 @Repository
-public interface FireSafetyInspectionRepository extends JpaRepository<FireSafetyInspection, UUID> {
+public interface FireSafetyInspectionRepository extends JpaRepository<FireSafetyInspection, UUID>,
+        FireSafetyInspectionCreationRepository {
 
     Optional<FireSafetyInspection> findByIdAndHomeId(UUID inspectionId, UUID homeId);
 }

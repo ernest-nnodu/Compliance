@@ -34,7 +34,7 @@ public class FireSafetyInspectionService {
 
         FireSafetyInspection inspection = FireSafetyInspection.start(homeId, initiatedByStaffId);
 
-        return FireSafetyInspectionResponse.from(inspectionRepository.save(inspection));
+        return FireSafetyInspectionResponse.from(inspectionRepository.add(inspection));
     }
 
     public List<FireSafetyInspection> getInspections(UUID homeId) {
