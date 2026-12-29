@@ -16,7 +16,6 @@ import java.util.UUID;
 public class InspectionItem {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
 
     @Enumerated(EnumType.STRING)
@@ -37,6 +36,7 @@ public class InspectionItem {
 
     private InspectionItem(FireSafetyCheckType checkType) {
         this.checkType = Objects.requireNonNull(checkType, "checkType cannot be null");
+        this.id = UUID.randomUUID();
     }
 
     public static InspectionItem of(FireSafetyCheckType checkType) {

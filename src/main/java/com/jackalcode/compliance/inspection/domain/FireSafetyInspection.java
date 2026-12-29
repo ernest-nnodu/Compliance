@@ -17,7 +17,6 @@ import java.util.*;
 public class FireSafetyInspection {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
 
     @Column(name = "residential_home_id")
@@ -43,6 +42,7 @@ public class FireSafetyInspection {
 
         this.homeId = Objects.requireNonNull(homeId, "homeId cannot be null");
         this.initiatedByStaffId = Objects.requireNonNull(initiatedByStaffId, "initiatedByStaffId cannot be null");
+        this.id = UUID.randomUUID();
         this.status = InspectionStatus.IN_PROGRESS;
         this.startedAt = Instant.now();
 
