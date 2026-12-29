@@ -6,7 +6,6 @@ import com.jackalcode.compliance.inspection.api.dto.FireSafetyInspectionResponse
 import com.jackalcode.compliance.inspection.domain.FireSafetyInspection;
 import com.jackalcode.compliance.inspection.domain.InspectionStatus;
 import com.jackalcode.compliance.inspection.persistence.FireSafetyInspectionRepository;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -32,18 +31,13 @@ class FireSafetyInspectionServiceTests {
     @InjectMocks
     private FireSafetyInspectionService inspectionService;
 
-    @BeforeEach
-    void setUp() {
-        inspectionService = new FireSafetyInspectionService(inspectionRepository, residentialHomeRepository);
-    }
-
     @Test
     @DisplayName("Starting an inspection for an existing home should save a new inspection")
     void startInspection_whenHomeExists_shouldSaveInspection() {
         UUID homeId = UUID.randomUUID();
         UUID initiatedByStaffId = UUID.randomUUID();
         when(residentialHomeRepository.existsById(homeId)).thenReturn(true);
-        when(inspectionRepository.save(any(FireSafetyInspection.class)))
+        when(inspectionRepository.add(any(FireSafetyInspection.class)))
                 .thenAnswer(invocation -> invocation.getArgument(0));
 
         FireSafetyInspectionResponse inspectionResponse = inspectionService.startInspection(homeId, initiatedByStaffId);
@@ -55,7 +49,7 @@ class FireSafetyInspectionServiceTests {
                 () -> assertNotNull(inspectionResponse.startedAt()),
                 () -> assertFalse(inspectionResponse.checkItems().isEmpty())
         );
-        verify(inspectionRepository).save(any(FireSafetyInspection.class));
+        verify(inspectionRepository).add(any(FireSafetyInspection.class));
     }
 
     @Test
@@ -68,6 +62,6 @@ class FireSafetyInspectionServiceTests {
         assertThrows(ResidentialHomeNotFoundException.class,
                 () -> inspectionService.startInspection(homeId, initiatedByStaffId));
 
-        verify(inspectionRepository, never()).save(any(FireSafetyInspection.class));
+        verify(inspectionRepository, never()).add(any(FireSafetyInspection.class));
     }
 }
