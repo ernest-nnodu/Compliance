@@ -13,6 +13,7 @@ import java.util.UUID;
 
 @Component
 @RequiredArgsConstructor
+@Profile("dev")
 public class Seeder implements CommandLineRunner {
 
     private static final ResidentialHome TEMP_RESIDENTIAL_HOME =

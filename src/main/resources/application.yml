@@ -1,29 +1,20 @@
 spring:
     application:
         name: compliance
+
     profiles:
-        active: default
+        active: dev
+
     datasource:
         url: jdbc:postgresql://localhost:5433/compliance
         username: compliance_user
         password: compliance_password
+
     jpa:
         hibernate:
             ddl-auto: validate
-        database:
-        show-sql: true
-        open-in-view: false
-        properties:
-            hibernate:
-                format_sql: true
 
 server:
     port: 8080
     servlet:
         context-path: /
-logging:
-    level:
-        root: info
-        org.springframework: info
-        org.hibernate.SQL: debug
-        org.hibernate.orm.jdbc.bind: TRACE
