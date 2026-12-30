@@ -13,7 +13,6 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
-import java.net.URI;
 import java.time.Instant;
 import java.util.HashMap;
 import java.util.Map;
@@ -117,7 +116,6 @@ public class GlobalExceptionHandler {
     private ProblemDetail generateErrorResponse(HttpStatus status, String message, ErrorCode errorCode) {
         var problem = ProblemDetail.forStatusAndDetail(status, message);
         problem.setTitle(errorCode.toString());
-        problem.setType(URI.create(status.getReasonPhrase()));
         problem.setProperty("timestamp", Instant.now());
         return problem;
     }
