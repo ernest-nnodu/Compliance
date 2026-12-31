@@ -12,6 +12,7 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 
 import java.time.Instant;
 import java.util.HashMap;
@@ -40,6 +41,26 @@ public class GlobalExceptionHandler {
         );
     }
 
+    @ExceptionHandler(InspectionItemNotFoundException.class)
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    public ProblemDetail handleInspectionItemNotFoundException(InspectionItemNotFoundException ex) {
+        return generateErrorResponse(
+                HttpStatus.NOT_FOUND,
+                ex.getMessage(),
+                ErrorCode.INSPECTION_ITEM_NOT_FOUND
+        );
+    }
+
+    @ExceptionHandler(InspectionNotFoundException.class)
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    public ProblemDetail handleInspectionNotFoundException(InspectionNotFoundException ex) {
+        return generateErrorResponse(
+                HttpStatus.NOT_FOUND,
+                ex.getMessage(),
+                ErrorCode.INSPECTION_NOT_FOUND
+        );
+    }
+
     @ExceptionHandler(ResidentialHomeNotFoundException.class)
     @ResponseStatus(HttpStatus.NOT_FOUND)
     public ProblemDetail handleResidentialHomeNotFoundException(ResidentialHomeNotFoundException ex) {
@@ -47,6 +68,16 @@ public class GlobalExceptionHandler {
                 HttpStatus.NOT_FOUND,
                 ex.getMessage(),
                 ErrorCode.RESIDENTIAL_HOME_NOT_FOUND
+        );
+    }
+
+    @ExceptionHandler(MethodArgumentTypeMismatchException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public ProblemDetail handleMethodArgumentTypeMismatchException(MethodArgumentTypeMismatchException ex) {
+        return generateErrorResponse(
+                HttpStatus.BAD_REQUEST,
+                ex.getMessage(),
+                ErrorCode.INVALID_REQUEST
         );
     }
 
@@ -80,26 +111,6 @@ public class GlobalExceptionHandler {
                 HttpStatus.BAD_REQUEST,
                 "Request body is invalid or missing",
                 ErrorCode.INVALID_REQUEST
-        );
-    }
-
-    @ExceptionHandler(InspectionItemNotFoundException.class)
-    @ResponseStatus(HttpStatus.NOT_FOUND)
-    public ProblemDetail handleInspectionItemNotFoundException(InspectionItemNotFoundException ex) {
-        return generateErrorResponse(
-                HttpStatus.NOT_FOUND,
-                ex.getMessage(),
-                ErrorCode.INSPECTION_ITEM_NOT_FOUND
-        );
-    }
-
-    @ExceptionHandler(InspectionNotFoundException.class)
-    @ResponseStatus(HttpStatus.NOT_FOUND)
-    public ProblemDetail handleInspectionNotFoundException(InspectionNotFoundException ex) {
-        return generateErrorResponse(
-                HttpStatus.NOT_FOUND,
-                ex.getMessage(),
-                ErrorCode.INSPECTION_NOT_FOUND
         );
     }
 
